@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse Ultra — Time, Refined. Health, Redefined.</title>
+<meta name="description" content="Pulse Ultra: a titanium-grade smartwatch built for the field, the desk, and everything between.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --clr-charcoal:#171717;
+  --clr-bg:#F7F6F2;
+  --clr-surface:#FFFFFF;
+  --clr-text:#111111;
+  --clr-text-soft:#6B6B6B;
+  --clr-border:#E5E5E5;
+  --clr-accent:#5B63F5;
+  --clr-accent-dark:#4247C9;
+  --clr-skeleton:#E9E7E1;
+  --clr-success:#1F6B3F;
+  --clr-footer:#111010;
+  --clr-graphite:#5B5B5B;
+  --clr-midnight:#1C1F24;
+  --clr-birch:#E7E2D6;
+
+  --ff-body:'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --ff-display:'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --ease-out:cubic-bezier(.16,.8,.3,1);
+  --max-w:1200px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--ff-body);
+  background:var(--clr-bg);
+  color:var(--clr-text);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; }
+ul{ list-style:none; }
+.container{ max-width:var(--max-w); margin-inline:auto; padding-inline:32px; }
+section{ position:relative; }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+::selection{ background:var(--clr-accent); color:#fff; }
+
+/* ============================================================
+   FOCUS / A11Y
+   ============================================================ */
+a:focus, button:focus{ outline:none; }
+a:focus-visible, button:focus-visible,
+.js-gallery-tile:focus-visible, .js-finish-btn:focus-visible,
+.js-faq-trigger:focus-visible, .js-nav-toggle:focus-visible{
+  outline:2px solid var(--clr-accent); outline-offset:3px; border-radius:4px;
+}
+
+.skip-link{
+  position:fixed; top:-60px; left:16px; z-index:3000;
+  background:var(--clr-accent); color:#fff; padding:12px 20px; border-radius:8px;
+  font-size:14px; font-weight:700; transition:top .25s ease;
+}
+.skip-link:focus{ top:16px; }
+.skip-link:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+.progress-rail{
+  position:fixed; top:0; left:0; height:3px; width:0%; z-index:2001;
+  background:linear-gradient(90deg, var(--clr-accent), var(--clr-accent-dark));
+  transition:width .08s linear;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.site-header{
+  position:fixed; inset:0 0 auto 0; z-index:1000;
+  background:rgba(247,246,242,.82);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease;
+}
+.site-header.is-scrolled{ border-bottom-color:var(--clr-border); }
+.nav-row{
+  max-width:var(--max-w); margin-inline:auto; padding:16px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{
+  font-weight:700; font-size:15px; letter-spacing:.06em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.brand-dot{
+  width:8px; height:8px; border-radius:50%; background:var(--clr-accent);
+  box-shadow:0 0 0 3px rgba(91,99,245,.15);
+}
+.primary-nav{ display:flex; gap:30px; }
+.primary-nav a{
+  font-size:13px; letter-spacing:.03em; opacity:.75; position:relative; padding-bottom:3px;
+  transition:opacity .2s ease, color .2s ease;
+}
+.primary-nav a:hover, .primary-nav a.is-active{ opacity:1; color:var(--clr-accent); }
+.primary-nav a.is-active::after{
+  content:""; position:absolute; inset:auto 0 -6px 0; height:2px; background:var(--clr-accent); border-radius:2px;
+}
+.pill-cta{
+  background:var(--clr-accent); color:#fff; font-size:13px; font-weight:600;
+  padding:10px 20px; border-radius:100px; letter-spacing:.02em; border:none; cursor:pointer;
+  transition:background .2s ease, transform .2s ease;
+}
+.pill-cta:hover{ background:var(--clr-accent-dark); transform:translateY(-1px); }
+
+.burger{
+  display:none; flex-direction:column; gap:5px; background:none; border:none;
+  padding:8px; cursor:pointer; z-index:2100;
+}
+.burger span{ width:22px; height:2px; background:var(--clr-text); transition:transform .25s ease, opacity .25s ease; }
+.burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+.drawer-nav{
+  position:fixed; inset:0; z-index:2000; background:var(--clr-bg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px;
+  opacity:0; visibility:hidden; transform:translateY(-12px);
+  transition:opacity .3s ease, transform .3s ease, visibility .3s;
+}
+.drawer-nav.is-open{ opacity:1; visibility:visible; transform:translateY(0); }
+.drawer-nav a{ font-size:22px; font-weight:700; }
+.drawer-nav a:hover{ color:var(--clr-accent); }
+.drawer-nav .pill-cta{ margin-top:14px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  height:100vh; min-height:560px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:140px 32px 60px; position:relative; overflow:hidden; color:#fff;
+}
+.hero-bg{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+.hero-bg video{
+  position:absolute; top:50%; left:50%; width:100%; height:100%; min-width:100%; min-height:100%;
+  object-fit:cover; transform:translate(-50%,-50%) scale(1.06); will-change:transform;
+}
+.hero-bg::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(17,17,17,.55) 0%, rgba(17,17,17,.25) 38%, rgba(17,17,17,.55) 78%, rgba(17,17,17,.85) 100%);
+}
+.hero > *:not(.hero-bg){ position:relative; z-index:1; }
+
+.tag-label{
+  display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--clr-accent); font-weight:700; margin-bottom:22px;
+}
+.tag-label::before{ content:""; width:22px; height:1px; background:var(--clr-accent); }
+.hero .tag-label{ color:#fff; opacity:0; animation:riseIn .8s ease forwards .1s; }
+.hero .tag-label::before{ background:var(--clr-accent); }
+
+.hero-heading{
+  font-family:var(--ff-display); font-size:clamp(48px,9vw,118px); line-height:.96;
+  font-weight:600; letter-spacing:-.02em; opacity:0; animation:riseIn .9s ease forwards .2s;
+}
+.hero-heading span{
+  display:block; background:linear-gradient(180deg,#fff 0%, rgba(255,255,255,.75) 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hero-lede{
+  max-width:560px; margin:26px auto 40px; font-size:19px; line-height:1.55;
+  color:rgba(255,255,255,.78); opacity:0; animation:riseIn .9s ease forwards .35s;
+}
+.hero-actions{ display:flex; gap:16px; opacity:0; animation:riseIn .9s ease forwards .5s; }
+.btn{
+  padding:15px 30px; border-radius:100px; font-size:15px; font-weight:600; cursor:pointer;
+  border:1px solid transparent; display:inline-block; position:relative;
+  transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn-fill{ background:var(--clr-accent); color:#fff; }
+.btn-fill:hover{ background:var(--clr-accent-dark); }
+.btn-line{ background:transparent; color:var(--clr-text); border-color:var(--clr-border); }
+.btn-line:hover{ border-color:var(--clr-accent); color:var(--clr-accent); }
+.hero .btn-line{ color:#fff; border-color:rgba(255,255,255,.35); }
+.hero .btn-line:hover{ border-color:var(--clr-accent); color:var(--clr-accent); }
+.js-magnet{ will-change:transform; }
+
+.hero-fine-print{
+  margin-top:18px; font-size:13px; color:rgba(255,255,255,.72); opacity:0; animation:riseIn .9s ease forwards .6s;
+}
+.hero-fine-print strong{ color:#fff; }
+
+.hero-metrics{ display:flex; gap:44px; margin-top:56px; opacity:0; animation:riseIn 1.1s ease forwards .7s; }
+.metric .metric-num{ font-size:30px; font-weight:800; letter-spacing:-.02em; color:#fff; }
+.metric .metric-label{ font-size:12.5px; margin-top:4px; color:rgba(255,255,255,.62); }
+
+.scroll-hint{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  opacity:0; animation:riseIn .9s ease forwards .9s;
+}
+.scroll-hint span{ font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.65); }
+.scroll-hint .hint-line{
+  width:1px; height:34px; background:linear-gradient(to bottom, rgba(255,255,255,.8), transparent);
+  animation:hintMove 1.8s ease-in-out infinite;
+}
+@keyframes hintMove{
+  0%,100%{ transform:scaleY(.4); transform-origin:top; opacity:.4; }
+  50%{ transform:scaleY(1); transform-origin:top; opacity:1; }
+}
+@keyframes riseIn{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
+
+/* ============================================================
+   REVEAL UTILITIES
+   ============================================================ */
+.on-reveal{ opacity:0; transform:translateY(40px); transition:opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+.on-reveal.is-visible{ opacity:1; transform:translateY(0); }
+.img-blur-in{ filter:blur(14px); transform:scale(1.04); opacity:0; transition:filter .9s ease, transform .9s ease, opacity .9s ease; }
+.img-blur-in.is-visible{ filter:blur(0); transform:scale(1); opacity:1; }
+
+/* ============================================================
+   STAT STRIP
+   ============================================================ */
+.stat-strip{ background:var(--clr-charcoal); color:#fff; padding:56px 0; }
+.stat-strip .container{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+.stat-strip .metric-num{ font-family:var(--ff-display); font-size:clamp(28px,4vw,44px); font-weight:600; color:var(--clr-accent); }
+.stat-strip .metric-label{ font-size:12.5px; color:rgba(255,255,255,.55); margin-top:8px; letter-spacing:.02em; }
+
+/* ============================================================
+   SECTION SHELLS
+   ============================================================ */
+section.tone-light{ background:var(--clr-bg); padding:120px 0; }
+section.tone-white{ background:var(--clr-surface); padding:120px 0; }
+section.tone-dark{ background:var(--clr-charcoal); color:#fff; padding:130px 0; }
+
+.head-block{ text-align:center; max-width:640px; margin:0 auto 64px; }
+.head-block .tag-label{ justify-content:center; }
+.head-block h2{
+  font-family:var(--ff-display); font-size:clamp(32px,5vw,52px); font-weight:600;
+  letter-spacing:-.01em; line-height:1.08; margin-top:14px;
+}
+.head-block p{ margin-top:16px; font-size:17px; color:var(--clr-text-soft); line-height:1.6; }
+
+/* ============================================================
+   STORY SPLITS
+   ============================================================ */
+.duo{ display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.duo.duo-flip{ direction:rtl; }
+.duo.duo-flip > *{ direction:ltr; }
+.duo-media{
+  border-radius:28px; overflow:hidden; background:var(--clr-skeleton);
+  box-shadow:0 40px 90px -50px rgba(17,17,17,.4);
+}
+.duo-media img{ width:100%; height:100%; object-fit:cover; }
+.duo-copy h2{
+  font-family:var(--ff-display); font-size:clamp(28px,4vw,42px); font-weight:600;
+  letter-spacing:-.01em; line-height:1.1; margin:14px 0 20px;
+}
+.duo-copy p{ font-size:16.5px; line-height:1.7; color:var(--clr-text-soft); }
+
+/* ============================================================
+   FIELD-TESTED BANNER
+   ============================================================ */
+.field-banner{
+  position:relative; overflow:hidden; min-height:420px; color:#fff;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+}
+.field-banner img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+.field-banner::before{ content:""; position:absolute; inset:0; background:rgba(17,17,17,.62); z-index:1; }
+.field-banner-copy{ position:relative; z-index:2; max-width:640px; padding:60px 32px; }
+.field-banner .tag-label{ justify-content:center; color:var(--clr-accent); }
+.field-banner h2{ font-family:var(--ff-display); font-size:clamp(30px,5vw,48px); font-weight:600; letter-spacing:-.01em; }
+.field-banner p{ margin-top:16px; color:rgba(255,255,255,.75); font-size:16px; line-height:1.6; }
+
+/* ============================================================
+   FEATURE GRID
+   ============================================================ */
+.feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.feature-card{
+  background:var(--clr-surface); border:1px solid var(--clr-border); border-radius:22px; padding:32px 28px;
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.feature-card:hover{ transform:translateY(-6px); box-shadow:0 30px 60px -30px rgba(17,17,17,.18); border-color:rgba(91,99,245,.35); }
+.feature-badge{
+  width:46px; height:46px; border-radius:14px; background:rgba(91,99,245,.1); color:var(--clr-accent);
+  display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+}
+.feature-card h3{ font-size:18px; font-weight:700; margin-bottom:8px; letter-spacing:-.01em; }
+.feature-card p{ font-size:14.5px; color:var(--clr-text-soft); line-height:1.55; }
+
+/* ============================================================
+   COMPARISON TABLE
+   ============================================================ */
+.compare-wrap{ overflow-x:auto; }
+.compare-table{
+  width:100%; border-collapse:collapse; background:var(--clr-surface); border-radius:20px; overflow:hidden;
+  box-shadow:0 20px 60px -40px rgba(17,17,17,.25);
+}
+.compare-table th, .compare-table td{ padding:18px 22px; font-size:14.5px; text-align:left; border-bottom:1px solid var(--clr-border); }
+.compare-table thead th{ font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--clr-text-soft); background:var(--clr-bg); }
+.compare-table thead th.is-ultra{ color:var(--clr-accent); }
+.compare-table td:first-child{ font-weight:600; color:var(--clr-text-soft); width:34%; }
+.compare-table td.is-ultra{ font-weight:700; color:var(--clr-text); background:rgba(91,99,245,.04); }
+.compare-table tr:last-child td{ border-bottom:none; }
+.compare-table .price-row td{ font-size:20px; font-weight:800; }
+
+/* ============================================================
+   GALLERY + LIGHTBOX
+   ============================================================ */
+.gallery-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+.js-gallery-tile{
+  border-radius:18px; overflow:hidden; aspect-ratio:3/4; cursor:pointer; position:relative;
+  background:var(--clr-skeleton); border:none; padding:0;
+}
+.js-gallery-tile img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.js-gallery-tile:hover img{ transform:scale(1.08); }
+.tile-caption{
+  position:absolute; inset:auto 0 0 0; padding:14px;
+  background:linear-gradient(to top, rgba(0,0,0,.75), transparent);
+  color:#fff; font-size:12.5px; font-weight:600; text-align:left;
+}
+.lightbox{
+  position:fixed; inset:0; z-index:3000; background:rgba(10,10,10,.94);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s;
+}
+.lightbox.is-open{ opacity:1; visibility:visible; }
+.lightbox-frame{ max-width:900px; width:90%; text-align:center; }
+.lightbox-frame img{ max-height:72vh; margin:0 auto; border-radius:16px; width:auto; }
+.lightbox-cap{ color:#fff; margin-top:18px; font-size:14px; opacity:.8; }
+.lightbox-btn{
+  position:absolute; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+  color:#fff; width:46px; height:46px; border-radius:50%; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; font-size:18px; transition:background .2s ease;
+}
+.lightbox-btn:hover{ background:var(--clr-accent); }
+.lightbox-btn.is-close{ top:24px; right:24px; }
+.lightbox-btn.is-prev{ left:24px; top:50%; transform:translateY(-50%); }
+.lightbox-btn.is-next{ right:24px; top:50%; transform:translateY(-50%); }
+
+/* ============================================================
+   FINISH SELECTOR
+   ============================================================ */
+.finish-frame{
+  border-radius:28px; overflow:hidden; aspect-ratio:4/3; background:var(--clr-skeleton);
+  box-shadow:0 40px 90px -50px rgba(17,17,17,.4);
+}
+.finish-frame img{ width:100%; height:100%; object-fit:cover; transition:opacity .4s ease; }
+.finish-options{ display:flex; flex-direction:column; gap:12px; margin-top:26px; }
+.js-finish-btn{
+  display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:14px;
+  border:1px solid var(--clr-border); background:var(--clr-surface); cursor:pointer; width:100%; text-align:left;
+  transition:border-color .2s ease, background .2s ease;
+}
+.js-finish-btn:hover{ border-color:rgba(91,99,245,.4); }
+.js-finish-btn[aria-pressed="true"]{ border-color:var(--clr-accent); background:rgba(91,99,245,.05); }
+.swatch{ width:30px; height:30px; border-radius:50%; flex:0 0 auto; border:1px solid rgba(0,0,0,.08); }
+.finish-name{ font-weight:700; font-size:14.5px; }
+.finish-desc{ font-size:12.5px; color:var(--clr-text-soft); }
+
+/* ============================================================
+   TESTIMONIAL
+   ============================================================ */
+.testimonial{ max-width:720px; margin:0 auto; text-align:center; }
+.testimonial .stars{ color:var(--clr-accent); font-size:16px; letter-spacing:3px; margin-bottom:24px; }
+.testimonial blockquote{
+  font-family:var(--ff-display); font-size:clamp(22px,3vw,30px); font-weight:500; line-height:1.4; letter-spacing:-.01em;
+}
+.testimonial-attr{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:32px; }
+.testimonial-avatar{ width:52px; height:52px; border-radius:50%; overflow:hidden; }
+.testimonial-avatar img{ width:100%; height:100%; object-fit:cover; }
+.testimonial-name{ font-size:14px; font-weight:700; }
+.testimonial-role{ font-size:12.5px; color:var(--clr-text-soft); }
+
+/* ============================================================
+   SPECS
+   ============================================================ */
+.specs-table{ width:100%; border-collapse:collapse; }
+.specs-table tr{ border-bottom:1px solid var(--clr-border); }
+.specs-table td{ padding:20px 0; font-size:15px; }
+.specs-table td:first-child{ color:var(--clr-text-soft); width:220px; }
+.specs-table td:last-child{ font-weight:600; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-list{ max-width:760px; margin:0 auto; }
+.faq-row{ border-bottom:1px solid var(--clr-border); }
+.js-faq-trigger{
+  width:100%; text-align:left; background:none; border:none; cursor:pointer; padding:24px 0;
+  display:flex; justify-content:space-between; align-items:center; font-size:16.5px; font-weight:600; color:var(--clr-text);
+}
+.faq-plus{ width:22px; height:22px; flex:0 0 auto; position:relative; margin-left:20px; }
+.faq-plus::before, .faq-plus::after{ content:""; position:absolute; background:var(--clr-accent); border-radius:2px; }
+.faq-plus::before{ width:100%; height:2px; top:50%; left:0; transform:translateY(-50%); }
+.faq-plus::after{ width:2px; height:100%; left:50%; top:0; transform:translateX(-50%); transition:transform .25s ease; }
+.faq-row.is-open .faq-plus::after{ transform:translateX(-50%) scaleY(0); }
+.faq-panel{ max-height:0; overflow:hidden; transition:max-height .35s ease; font-size:15px; color:var(--clr-text-soft); line-height:1.65; }
+.faq-panel p{ padding-bottom:24px; }
+
+/* ============================================================
+   CTA BANNER
+   ============================================================ */
+.cta-panel{
+  background:var(--clr-charcoal) url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat;
+  border-radius:32px; margin-inline:32px; padding:100px 40px; text-align:center; color:#fff;
+  position:relative; overflow:hidden;
+}
+.cta-panel::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(91,99,245,.30), transparent 60%), rgba(17,17,17,.72);
+}
+.cta-panel > *{ position:relative; z-index:1; }
+.cta-badge{
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--clr-accent); background:rgba(91,99,245,.15); padding:6px 12px; border-radius:100px;
+}
+.cta-panel h2{ font-family:var(--ff-display); font-size:clamp(32px,5vw,50px); font-weight:600; letter-spacing:-.01em; margin:22px 0 18px; }
+.cta-panel p{ color:rgba(255,255,255,.6); max-width:480px; margin:0 auto 34px; font-size:16px; }
+.cta-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.cta-fine{ margin-top:20px; font-size:12.5px; color:rgba(255,255,255,.5); }
+
+#buyBtn{ min-width:230px; display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+#buyBtn[disabled]{ cursor:not-allowed; opacity:.9; }
+#buyBtn.is-success{ background:var(--clr-success); }
+.spinner{
+  width:16px; height:16px; border-radius:50%; border:2px solid rgba(255,255,255,.4); border-top-color:#fff;
+  animation:spin .7s linear infinite; display:none;
+}
+#buyBtn.is-loading .spinner{ display:inline-block; }
+#buyBtn.is-loading .btn-copy{ opacity:.85; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.check-mark{ display:none; }
+#buyBtn.is-success .check-mark{ display:inline-block; }
+#buyBtn.is-success .spinner{ display:none; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{ background:var(--clr-footer); color:rgba(255,255,255,.7); padding:70px 0 30px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,.08); }
+.footer-brand .brand{ color:#fff; margin-bottom:14px; }
+.footer-brand p{ font-size:13.5px; line-height:1.6; color:rgba(255,255,255,.45); max-width:260px; margin-bottom:20px; }
+.footer-social{ display:flex; gap:12px; }
+.footer-social a{
+  width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.15);
+  display:flex; align-items:center; justify-content:center; transition:border-color .2s ease, color .2s ease;
+}
+.footer-social a:hover{ border-color:var(--clr-accent); color:var(--clr-accent); }
+.footer-col h5{ font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,.4); margin-bottom:18px; }
+.footer-col a{ display:block; font-size:14px; color:rgba(255,255,255,.7); margin-bottom:12px; transition:color .2s ease; }
+.footer-col a:hover{ color:var(--clr-accent); }
+.footer-base{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  padding-top:26px; font-size:12.5px; color:rgba(255,255,255,.4);
+}
+.footer-legal{ display:flex; gap:18px; }
+.footer-legal a:hover{ color:var(--clr-accent); }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--clr-charcoal); color:#fff; padding:16px 24px; border-radius:14px;
+  display:flex; align-items:center; gap:12px; font-size:14px; font-weight:600;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.5);
+  opacity:0; visibility:hidden; transition:opacity .35s ease, transform .35s ease, visibility .35s;
+  z-index:3500;
+}
+.toast.is-shown{ opacity:1; visibility:visible; transform:translateX(-50%) translateY(0); }
+.toast-dot{ width:10px; height:10px; border-radius:50%; background:var(--clr-success); flex:0 0 auto; }
+
+/* ============================================================
+   SKELETON LOADER
+   ============================================================ */
+.skeleton{
+  position:fixed; inset:0; z-index:5000; background:var(--clr-bg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+  padding:32px; transition:opacity .5s ease, visibility .5s;
+}
+.skeleton.is-hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.shimmer-block{
+  background:linear-gradient(90deg, var(--clr-skeleton) 25%, #f3f1ea 37%, var(--clr-skeleton) 63%);
+  background-size:400% 100%; animation:shimmerMove 1.4s ease infinite; border-radius:14px;
+}
+@keyframes shimmerMove{ 0%{ background-position:100% 0; } 100%{ background-position:0 0; } }
+.shimmer-logo{ width:200px; height:22px; }
+.shimmer-line{ width:340px; max-width:80vw; height:14px; }
+.shimmer-bar{ width:220px; height:4px; border-radius:4px; overflow:hidden; background:var(--clr-skeleton); position:relative; }
+.shimmer-bar::after{
+  content:""; position:absolute; left:-40%; top:0; bottom:0; width:40%; background:var(--clr-accent);
+  animation:barSweep 1.1s ease-in-out infinite;
+}
+@keyframes barSweep{ to{ left:100%; } }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 980px) and (min-width: 681px){
+  .hero-heading{ font-size:clamp(44px, 8vw, 80px); }
+  .duo{ gap:56px; }
+  .feature-card{ padding:26px 22px; }
+  .compare-table th, .compare-table td{ padding:14px 16px; font-size:14px; }
+}
+@media (max-width: 980px){
+  .feature-grid{ grid-template-columns:repeat(2,1fr); }
+  .duo{ grid-template-columns:1fr; gap:40px; }
+  .duo.duo-flip{ direction:ltr; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .gallery-grid{ grid-template-columns:repeat(3,1fr); }
+  .stat-strip .container{ grid-template-columns:repeat(2,1fr); gap:36px; }
+}
+@media (max-width: 680px){
+  .primary-nav{ display:none; }
+  .burger{ display:flex; }
+  .feature-grid{ grid-template-columns:1fr; }
+  .hero-actions{ flex-direction:column; width:100%; max-width:280px; }
+  .hero-metrics{ gap:26px; }
+  .cta-panel{ margin-inline:16px; border-radius:22px; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .container{ padding-inline:20px; }
+  .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+  .compare-table{ font-size:13px; }
+  .compare-table th, .compare-table td{ padding:12px 10px; }
+  .lightbox-btn.is-prev{ left:8px; } .lightbox-btn.is-next{ right:8px; }
+}
+@media (max-width: 480px){
+  .hero{ height:100svh; padding:120px 20px 50px; }
+  .hero-metrics{ flex-wrap:wrap; justify-content:center; }
+  .stat-strip .container{ grid-template-columns:1fr 1fr; }
+  .gallery-grid{ grid-template-columns:repeat(2,1fr); gap:10px; }
+  .lightbox-frame img{ max-height:56vh; }
+  .lightbox-btn.is-close{ top:14px; right:14px; width:40px; height:40px; }
+  .lightbox-btn.is-prev, .lightbox-btn.is-next{ width:40px; height:40px; }
+  .finish-frame{ aspect-ratio:1/1; }
+  .cta-actions{ flex-direction:column; width:100%; }
+  .cta-actions .btn{ width:100%; }
+  .field-banner{ min-height:340px; }
+  .footer-base{ flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="progress-rail" id="progressRail"></div>
+
+<div class="skeleton" id="skeleton" aria-hidden="true">
+  <div class="shimmer-block shimmer-logo"></div>
+  <div class="shimmer-block shimmer-line"></div>
+  <div class="shimmer-bar"></div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-row">
+    <div class="brand"><span class="brand-dot"></span>Pulse Ultra</div>
+    <nav class="primary-nav" id="primaryNav">
+      <a href="#design-story" data-nav-link>Design</a>
+      <a href="#feature-grid" data-nav-link>Why Ultra</a>
+      <a href="#comparison" data-nav-link>Compare</a>
+      <a href="#gallery" data-nav-link>Gallery</a>
+      <a href="#finishes" data-nav-link>Finishes</a>
+      <a href="#specs" data-nav-link>Specs</a>
+      <a href="#faq" data-nav-link>FAQ</a>
+    </nav>
+    <a href="#buy" class="pill-cta js-magnet">Buy — $799</a>
+    <button class="burger js-nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawerNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="drawer-nav" id="drawerNav" aria-hidden="true">
+  <a href="#design-story" data-nav-link>Design</a>
+  <a href="#feature-grid" data-nav-link>Why Ultra</a>
+  <a href="#comparison" data-nav-link>Compare</a>
+  <a href="#gallery" data-nav-link>Gallery</a>
+  <a href="#finishes" data-nav-link>Finishes</a>
+  <a href="#specs" data-nav-link>Specs</a>
+  <a href="#faq" data-nav-link>FAQ</a>
+  <a href="#buy" class="pill-cta">Buy — $799</a>
+</nav>
+
+<main id="main">
+
+<section class="hero" id="topHero">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline id="heroVideo" poster="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1800&q=80&auto=format&fit=crop">
+      <source src="images/video1.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="tag-label">Introducing Pulse Ultra</div>
+  <h1 class="hero-heading"><span>Time, refined.</span><span>Health, redefined.</span></h1>
+  <p class="hero-lede">The most advanced Pulse smartwatch ever built. A titanium-grade shell, a mind for your metrics, and a design language cut for the future.</p>
+  <div class="hero-actions">
+    <a href="#buy" class="btn btn-fill js-magnet">Buy Pulse Ultra</a>
+    <a href="#specs" class="btn btn-line js-magnet">Explore Specs</a>
+  </div>
+  <div class="hero-fine-print">From <strong>$799</strong> or <strong>$66.58/mo.</strong> for 12 months*</div>
+  <div class="hero-metrics">
+    <div class="metric"><div class="metric-num" data-count-to="72">0</div><div class="metric-label">Hour battery</div></div>
+    <div class="metric"><div class="metric-num" data-count-to="100" data-count-suffix="m">0</div><div class="metric-label">Water resistance</div></div>
+    <div class="metric"><div class="metric-num" data-count-to="60" data-count-suffix="+">0</div><div class="metric-label">Live metrics</div></div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="hint-line"></div></div>
+</section>
+
+<section class="stat-strip">
+  <div class="container">
+    <div>
+      <div class="metric-num">Grade-5</div>
+      <div class="metric-label">Titanium case</div>
+    </div>
+    <div>
+      <div class="metric-num" data-count-to="72" data-count-suffix="h">0</div>
+      <div class="metric-label">Max battery life</div>
+    </div>
+    <div>
+      <div class="metric-num" data-count-to="100" data-count-suffix="m">0</div>
+      <div class="metric-label">Water resistance</div>
+    </div>
+    <div>
+      <div class="metric-num" data-count-to="2" data-count-suffix="-freq">0</div>
+      <div class="metric-label">GPS accuracy</div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-light" id="design-story">
+  <div class="container">
+    <div class="duo on-reveal">
+      <div class="duo-media">
+        <img class="img-blur-in" loading="lazy" decoding="async"
+             src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=1400&q=80&auto=format&fit=crop"
+             srcset="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=700&q=80&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=1400&q=80&auto=format&fit=crop 1400w"
+             sizes="(max-width:980px) 100vw, 50vw"
+             alt="Pulse Ultra design story — the watch on a wrist in natural light">
+      </div>
+      <div class="duo-copy">
+        <div class="tag-label">Design story</div>
+        <h2>Every part earns its place.</h2>
+        <p>Pulse Ultra started as a frustration with smartwatches that chose either beauty or endurance. We spent three years refusing that trade-off — the result is an instrument as considered on a trail as it is at a desk. Nothing decorative. Nothing wasted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-white" id="case-story">
+  <div class="container">
+    <div class="duo duo-flip on-reveal">
+      <div class="duo-media">
+        <img class="img-blur-in" loading="lazy" decoding="async"
+             src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80&auto=format&fit=crop"
+             srcset="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1000&q=80&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80&auto=format&fit=crop 1200w"
+             sizes="(max-width:980px) 100vw, 50vw"
+             alt="Pulse Ultra titanium case close-up">
+      </div>
+      <div class="duo-copy">
+        <div class="tag-label">Case story</div>
+        <h2>A single block of Grade-5 titanium.</h2>
+        <p>CNC-milled from one piece, then hand-polished at every edge. The case resists scuffing, corrosion and the years — while staying under 42 grams on your wrist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-light" id="display-story">
+  <div class="container">
+    <div class="duo on-reveal">
+      <div class="duo-media">
+        <img class="img-blur-in" loading="lazy" decoding="async"
+             src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=1200&q=80&auto=format&fit=crop"
+             srcset="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=1000&q=80&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=1200&q=80&auto=format&fit=crop 1200w"
+             sizes="(max-width:980px) 100vw, 50vw"
+             alt="Pulse Ultra always-on LTPO display">
+      </div>
+      <div class="duo-copy">
+        <div class="tag-label">Display story</div>
+        <h2>Brighter than daylight. Gentle enough for the dark.</h2>
+        <p>A 3,000-nit LTPO AMOLED panel that scales its refresh rate from 1Hz to 60Hz — always legible, never draining. Sapphire crystal keeps it scratch-free for the long run.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-white" id="strap-story">
+  <div class="container">
+    <div class="duo duo-flip on-reveal">
+      <div class="duo-media">
+        <img class="img-blur-in" loading="lazy" decoding="async"
+             src="https://images.unsplash.com/photo-1434493907317-a46b5bbe7834?w=1200&q=80&auto=format&fit=crop"
+             srcset="https://images.unsplash.com/photo-1434493907317-a46b5bbe7834?w=1000&q=80&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1434493907317-a46b5bbe7834?w=1200&q=80&auto=format&fit=crop 1200w"
+             sizes="(max-width:980px) 100vw, 50vw"
+             alt="Pulse Ultra strap system detail">
+      </div>
+      <div class="duo-copy">
+        <div class="tag-label">Strap system</div>
+        <h2>Engineered to disappear on the wrist.</h2>
+        <p>Woven from recycled marine nylon with a titanium hook closure, the Pulse Ultra strap system flexes with your body and dries in minutes — built for the shower, the sea, and everything after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="field-banner on-reveal" id="field-tested">
+  <img loading="lazy" decoding="async"
+       src="https://images.unsplash.com/photo-1465310477141-6fb93167a273?w=1600&q=80&auto=format&fit=crop"
+       srcset="https://images.unsplash.com/photo-1465310477141-6fb93167a273?w=1000&q=80&auto=format&fit=crop 1000w, https://images.unsplash.com/photo-1465310477141-6fb93167a273?w=1600&q=80&auto=format&fit=crop 1600w"
+       alt="Pulse Ultra tested outdoors in rugged terrain">
+  <div class="field-banner-copy">
+    <div class="tag-label">Field-tested</div>
+    <h2>A body forged for ten years outdoors.</h2>
+    <p>MIL-STD-810H tested against dust, shock, thermal extremes and altitude. Pulse Ultra doesn't just survive the field — it was designed on it, by people who live in it.</p>
+  </div>
+</section>
+
+<section class="tone-light" id="feature-grid">
+  <div class="container">
+    <div class="head-block on-reveal">
+      <div class="tag-label">Why Pulse Ultra</div>
+      <h2>Everything you need. Nothing you don't.</h2>
+      <p>Six systems working together — precise, private, and relentlessly useful.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card on-reveal">
+        <div class="feature-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>
+        </div>
+        <h3>Grade-5 titanium case</h3>
+        <p>Aerospace-grade titanium, milled from a single block and hand-finished.</p>
+      </div>
+      <div class="feature-card on-reveal">
+        <div class="feature-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        </div>
+        <h3>Up to 72-hour battery</h3>
+        <p>Three full days of always-on use before you need to think about a charger.</p>
+      </div>
+      <div class="feature-card on-reveal">
+        <div class="feature-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </div>
+        <h3>Precision health sensors</h3>
+        <p>Heart rate, SpO2, ECG, temperature and respiration — refreshed every second.</p>
+      </div>
+      <div class="feature-card on-reveal">
+        <div class="feature-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s7 6.5 7 11a7 7 0 1 1-14 0c0-4.5 7-11 7-11z"/></svg>
+        </div>
+        <h3>100m water resistance</h3>
+        <p>Swim, dive and surf-ready — rated to 100 meters, no compromises.</p>
+      </div>
+      <div class="feature-card on-reveal">
+        <div class="feature-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        </div>
+        <h3>Dual-frequency GPS</h3>
+        <p>L1 + L5 tracking for precise routes even in urban canyons and dense forest.</p>
+      </div>
+      <div class="feature-card on-reveal">
+        <div class="feature-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7v6c0 5.2 3.8 9.7 10 11 6.2-1.3 10-5.8 10-11V7l-10-5z"/></svg>
+        </div>
+        <h3>Emergency SOS &amp; siren</h3>
+        <p>A 100-decibel siren and one-tap SOS that alerts your emergency contacts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-white" id="comparison">
+  <div class="container">
+    <div class="head-block on-reveal">
+      <div class="tag-label">Comparison</div>
+      <h2>Pulse vs. Pulse Ultra.</h2>
+      <p>Same DNA, different ceiling. Here's exactly what the Ultra adds.</p>
+    </div>
+    <div class="compare-wrap on-reveal">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Spec</th><th>Pulse</th><th class="is-ultra">Pulse Ultra</th></tr>
+        </thead>
+        <tbody>
+          <tr class="price-row"><td>Price</td><td>$399</td><td class="is-ultra">$799</td></tr>
+          <tr><td>Case material</td><td>Aluminum</td><td class="is-ultra">Grade-5 titanium</td></tr>
+          <tr><td>Battery life</td><td>Up to 24 hours</td><td class="is-ultra">Up to 72 hours</td></tr>
+          <tr><td>Water resistance</td><td>50m</td><td class="is-ultra">100m</td></tr>
+          <tr><td>GPS</td><td>Single-frequency</td><td class="is-ultra">Dual-frequency (L1+L5)</td></tr>
+          <tr><td>Health sensors</td><td>Heart rate, SpO2</td><td class="is-ultra">Heart rate, SpO2, ECG, temperature</td></tr>
+          <tr><td>Emergency SOS &amp; siren</td><td>SOS only</td><td class="is-ultra">SOS + 100dB siren</td></tr>
+          <tr><td>Display</td><td>1,000 nits</td><td class="is-ultra">3,000-nit LTPO AMOLED</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tone-light" id="gallery">
+  <div class="container">
+    <div class="head-block on-reveal">
+      <div class="tag-label">In the field</div>
+      <h2>Every finish, every angle.</h2>
+    </div>
+    <div class="gallery-grid on-reveal" role="list">
+      <button class="js-gallery-tile" role="listitem" data-full-src="images/running_metrics__c929jxhk5i4i_large.jpg" data-full-cap="Live running metrics" aria-label="Open full-size image: Live Metrics">
+        <img loading="lazy" decoding="async" src="images/running_metrics__c929jxhk5i4i_large.jpg" alt="Pulse Ultra live running metrics">
+        <span class="tile-caption">Live Metrics</span>
+      </button>
+      <button class="js-gallery-tile" role="listitem" data-full-src="images/running_route__zet784io2rmy_large.jpg" data-full-cap="Route intelligence on trail" aria-label="Open full-size image: Route Intelligence">
+        <img loading="lazy" decoding="async" src="images/running_route__zet784io2rmy_large.jpg" alt="Pulse Ultra route mapping on trail">
+        <span class="tile-caption">Route Intelligence</span>
+      </button>
+      <button class="js-gallery-tile" role="listitem" data-full-src="images/safety_crash_detection__f8mndvfrxemy_large.jpg" data-full-cap="Crash detection in action" aria-label="Open full-size image: Crash Detection">
+        <img loading="lazy" decoding="async" src="images/safety_crash_detection__f8mndvfrxemy_large.jpg" alt="Pulse Ultra crash detection alert">
+        <span class="tile-caption">Crash Detection</span>
+      </button>
+      <button class="js-gallery-tile" role="listitem" data-full-src="images/safety_check_in__cdyu2hm1txf6_large.jpg" data-full-cap="Live check-in sharing" aria-label="Open full-size image: Check-In">
+        <img loading="lazy" decoding="async" src="images/safety_check_in__cdyu2hm1txf6_large.jpg" alt="Pulse Ultra check-in feature">
+        <span class="tile-caption">Check-In</span>
+      </button>
+      <button class="js-gallery-tile" role="listitem" data-full-src="images/more_mirror__gluqtvzpd4q6_large.jpg" data-full-cap="Adaptive watch face, field light" aria-label="Open full-size image: Adaptive Face">
+        <img loading="lazy" decoding="async" src="images/more_mirror__gluqtvzpd4q6_large.jpg" alt="Pulse Ultra adaptive watch face">
+        <span class="tile-caption">Adaptive Face</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <button class="lightbox-btn is-close" id="lightboxClose" aria-label="Close image viewer">&#10005;</button>
+  <button class="lightbox-btn is-prev" id="lightboxPrev" aria-label="Previous image">&#8592;</button>
+  <div class="lightbox-frame">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+  <button class="lightbox-btn is-next" id="lightboxNext" aria-label="Next image">&#8594;</button>
+</div>
+
+<section class="tone-white" id="finishes">
+  <div class="container">
+    <div class="duo on-reveal">
+      <div class="finish-frame">
+        <img id="finishPreview" class="img-blur-in" loading="lazy" decoding="async" src="images/product_bands__gg14jjttqaum_large.jpg" alt="Pulse Ultra in Graphite Titanium finish">
+      </div>
+      <div class="duo-copy">
+        <div class="tag-label">Finishes</div>
+        <h2>Choose your Pulse Ultra.</h2>
+        <p style="margin-bottom:20px;">Four finishes, each anodized for durability and matched with a coordinating strap.</p>
+        <p id="finishDescription" aria-live="polite" style="font-weight:600; color:var(--clr-text); font-size:14.5px; margin:-8px 0 20px;">Graphite Titanium — Deep, brushed titanium with a matte finish.</p>
+        <div class="finish-options" id="finishOptions" role="group" aria-label="Choose a finish">
+          <button class="js-finish-btn" aria-pressed="true" aria-label="Select Graphite Titanium finish" data-finish-name="Graphite Titanium" data-finish-img="images/product_bands__gg14jjttqaum_large.jpg" data-finish-desc="Deep, brushed titanium with a matte finish.">
+            <span class="swatch" style="background:#5B5B5B;"></span>
+            <span><span class="finish-name">Graphite Titanium</span><br><span class="finish-desc">Deep, brushed titanium with a matte finish.</span></span>
+          </button>
+          <button class="js-finish-btn" aria-pressed="false" aria-label="Select Midnight finish" data-finish-name="Midnight" data-finish-img="images/more_mirror__gluqtvzpd4q6_large.jpg" data-finish-desc="Anodized black-blue titanium for low-light stealth.">
+            <span class="swatch" style="background:#1C1F24;"></span>
+            <span><span class="finish-name">Midnight</span><br><span class="finish-desc">Anodized black-blue titanium for low-light stealth.</span></span>
+          </button>
+          <button class="js-finish-btn" aria-pressed="false" aria-label="Select Ember finish" data-finish-name="Ember" data-finish-img="images/running_media__fa0e39p26umq_large.jpg" data-finish-desc="Warm titanium with a copper undertone.">
+            <span class="swatch" style="background:#B4552B;"></span>
+            <span><span class="finish-name">Ember</span><br><span class="finish-desc">Warm titanium with a copper undertone.</span></span>
+          </button>
+          <button class="js-finish-btn" aria-pressed="false" aria-label="Select Birch finish" data-finish-name="Birch" data-finish-img="images/more_views__dur4jtihtd4y_large.jpg" data-finish-desc="Light, warm titanium inspired by natural birch.">
+            <span class="swatch" style="background:#E7E2D6; border:1px solid #ddd;"></span>
+            <span><span class="finish-name">Birch</span><br><span class="finish-desc">Light, warm titanium inspired by natural birch.</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-light" id="testimonial">
+  <div class="container">
+    <div class="testimonial on-reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"It's the first smartwatch that feels like a piece of jewelry and a lab instrument at the same time."</blockquote>
+      <div class="testimonial-attr">
+        <div class="testimonial-avatar"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80&auto=format&fit=crop" alt="Portrait of Reid T."></div>
+        <div style="text-align:left;">
+          <div class="testimonial-name">Reid T.</div>
+          <div class="testimonial-role">Product designer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-white" id="specs">
+  <div class="container">
+    <div class="head-block on-reveal">
+      <div class="tag-label">Specifications</div>
+      <h2>Engineered to the last millimeter.</h2>
+    </div>
+    <div class="on-reveal" style="max-width:760px; margin:0 auto;">
+      <table class="specs-table">
+        <tr><td>Case material</td><td>Grade-5 titanium</td></tr>
+        <tr><td>Display</td><td>1.92" 3,000-nit LTPO AMOLED, always-on</td></tr>
+        <tr><td>Battery life</td><td>Up to 72 hours (14 days low-power mode)</td></tr>
+        <tr><td>Water resistance</td><td>100m + IP68</td></tr>
+        <tr><td>Sensors</td><td>Heart rate, SpO2, ECG, temperature, altimeter</td></tr>
+        <tr><td>Connectivity</td><td>Bluetooth 5.3, Wi-Fi, optional LTE</td></tr>
+        <tr><td>Case sizes</td><td>41mm / 45mm / 49mm</td></tr>
+        <tr><td>Price</td><td>From $799</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tone-light" id="faq">
+  <div class="container">
+    <div class="head-block on-reveal">
+      <div class="tag-label">FAQ</div>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq-list on-reveal">
+      <div class="faq-row">
+        <button class="js-faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+          What's the battery life of Pulse Ultra?
+          <span class="faq-plus" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1"><p>Pulse Ultra lasts up to 72 hours on a single charge with typical use, and up to 14 days in low-power mode. A 15-minute quick charge restores a full day of use.</p></div>
+      </div>
+      <div class="faq-row">
+        <button class="js-faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+          Is Pulse Ultra waterproof?
+          <span class="faq-plus" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2"><p>Pulse Ultra is rated to 100 meters of water resistance and IP68 dust resistance — ready for swimming, diving and surfing, not just splashes.</p></div>
+      </div>
+      <div class="faq-row">
+        <button class="js-faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+          Does Pulse Ultra work with my phone?
+          <span class="faq-plus" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><p>Pulse Ultra pairs with both iOS and Android over Bluetooth 5.3 and Wi-Fi, with an optional LTE model for standalone connectivity.</p></div>
+      </div>
+      <div class="faq-row">
+        <button class="js-faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+          What's included in the box?
+          <span class="faq-plus" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4"><p>Every Pulse Ultra ships with the watch, your selected strap, a magnetic fast charger, and a 30-day fit guarantee card.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tone-light" style="padding:0 0 120px;" id="buy">
+  <div class="cta-panel on-reveal">
+    <span class="cta-badge">Ships worldwide</span>
+    <h2>Own the future on your wrist.</h2>
+    <p>Pulse Ultra ships free, arrives in 3–5 days, and comes with a 30-day fit guarantee.</p>
+    <div class="cta-actions">
+      <button class="btn btn-fill js-magnet" id="buyBtn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="check-mark" aria-hidden="true">&#10003;</span>
+        <span class="btn-copy">Buy Pulse Ultra — $799</span>
+      </button>
+      <a href="#specs" class="btn btn-line js-magnet">View Specifications</a>
+    </div>
+    <div class="cta-fine">Free shipping · 30-day returns · From $66.58/mo. for 12 months*</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand"><span class="brand-dot"></span>Pulse Ultra</div>
+        <p>A wrist-worn instrument for health, performance and safety — designed and engineered without compromise.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Pulse Ultra on Instagram">IG</a>
+          <a href="#" aria-label="Pulse Ultra on X">X</a>
+          <a href="#" aria-label="Pulse Ultra on YouTube">YT</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#design-story">Design</a>
+        <a href="#feature-grid">Why Ultra</a>
+        <a href="#comparison">Compare</a>
+        <a href="#finishes">Finishes</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#faq">FAQ</a>
+        <a href="#specs">Specifications</a>
+        <a href="#">Warranty</a>
+        <a href="#">Contact us</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Pulse Ultra. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-dot"></span>
+  <span id="toastMessage">Added to your order.</span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const qs  = (sel, ctx) => (ctx || document).querySelector(sel);
+  const qsa = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+  function focusableIn(container){
+    return qsa('a[href], button:not([disabled])', container).filter(el => el.offsetParent !== null);
+  }
+
+  /* ---------- SKELETON LOADER ---------- */
+  const SkeletonLoader = (function(){
+    const el = qs('#skeleton');
+    function hide(){ el.classList.add('is-hidden'); }
+    if (document.readyState === 'complete') setTimeout(hide, 300);
+    else window.addEventListener('load', () => setTimeout(hide, 300));
+    setTimeout(hide, 3500);
+    return { hide };
+  })();
+
+  /* ---------- SCROLL-DRIVEN UI (rAF batched) ---------- */
+  const ScrollFX = (function(){
+    const progressEl = qs('#progressRail');
+    const headerEl = qs('#siteHeader');
+    const heroVideoEl = qs('#heroVideo');
+    const heroEl = qs('#topHero');
+    const heroHeight = heroEl ? heroEl.offsetHeight : 0;
+    let ticking = false;
+
+    function frame(){
+      ticking = false;
+      const docEl = document.documentElement;
+      const scrolled = docEl.scrollTop;
+      const scrollMax = docEl.scrollHeight - docEl.clientHeight;
+
+      progressEl.style.width = (scrollMax > 0 ? (scrolled / scrollMax) * 100 : 0) + '%';
+      headerEl.classList.toggle('is-scrolled', scrolled > 20);
+
+      if (heroVideoEl && !prefersReducedMotion){
+        const offset = Math.min(scrolled, heroHeight);
+        const translate = offset * 0.25;
+        const scale = 1.06 + offset * 0.0002;
+        heroVideoEl.style.transform = `translate(-50%, calc(-50% + ${translate}px)) scale(${scale})`;
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking){ requestAnimationFrame(frame); ticking = true; }
+    }, { passive:true });
+    frame();
+    return { frame };
+  })();
+
+  /* ---------- MOBILE DRAWER NAV ---------- */
+  const DrawerNav = (function(){
+    const toggle = qs('#navToggle');
+    const drawer = qs('#drawerNav');
+    let restoreFocusTo = null;
+
+    function open(){
+      restoreFocusTo = document.activeElement;
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+      const firstLink = qs('a', drawer);
+      if (firstLink) firstLink.focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function close(){
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      document.body.style.overflow = '';
+      if (restoreFocusTo) restoreFocusTo.focus();
+    }
+    toggle.addEventListener('click', () => drawer.classList.contains('is-open') ? close() : open());
+    qsa('a', drawer).forEach(a => a.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (!drawer.classList.contains('is-open')) return;
+      if (e.key === 'Escape'){ close(); return; }
+      if (e.key === 'Tab'){
+        const focusables = focusableIn(drawer);
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+    return { open, close };
+  })();
+
+  /* ---------- REVEAL-ON-SCROLL ---------- */
+  (function initRevealObserver(){
+    const targets = qsa('.on-reveal, .img-blur-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(t => observer.observe(t));
+  })();
+
+  /* ---------- ANIMATED COUNTERS ---------- */
+  (function initCounters(){
+    const counters = qsa('[data-count-to]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count-to'), 10);
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        observer.unobserve(el);
+        if (prefersReducedMotion){ el.textContent = target + suffix; return; }
+        const duration = 1200;
+        const start = performance.now();
+        function step(now){
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => observer.observe(el));
+  })();
+
+  /* ---------- ACTIVE SECTION NAV HIGHLIGHT ---------- */
+  (function initActiveSection(){
+    const navLinks = qsa('a[data-nav-link]');
+    const ids = navLinks.map(a => a.getAttribute('href')).filter(h => h && h.startsWith('#'));
+    const targets = ids.map(id => qs(id)).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const href = '#' + entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === href));
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    targets.forEach(t => observer.observe(t));
+  })();
+
+  /* ---------- MAGNETIC BUTTONS ---------- */
+  (function initMagneticButtons(){
+    if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+    qsa('.js-magnet').forEach(btn => {
+      let ticking = false, pendingX = 0, pendingY = 0;
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        pendingX = e.clientX - rect.left - rect.width / 2;
+        pendingY = e.clientY - rect.top - rect.height / 2;
+        if (!ticking){
+          requestAnimationFrame(() => {
+            btn.style.transform = `translate(${pendingX * 0.18}px, ${pendingY * 0.35}px)`;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  })();
+
+  /* ---------- FINISH SELECTOR ---------- */
+  (function initFinishSelector(){
+    const preview = qs('#finishPreview');
+    const description = qs('#finishDescription');
+    qsa('.js-finish-btn').forEach(optionBtn => {
+      optionBtn.addEventListener('click', () => {
+        qsa('.js-finish-btn').forEach(o => o.setAttribute('aria-pressed', 'false'));
+        optionBtn.setAttribute('aria-pressed', 'true');
+        const name = optionBtn.getAttribute('data-finish-name');
+        const img = optionBtn.getAttribute('data-finish-img');
+        const desc = optionBtn.getAttribute('data-finish-desc');
+        if (description) description.textContent = name + ' — ' + desc;
+        if (img && preview){
+          preview.style.opacity = '0';
+          setTimeout(() => {
+            preview.src = img;
+            preview.alt = 'Pulse Ultra in ' + name + ' finish';
+            preview.style.opacity = '1';
+          }, 180);
+        }
+      });
+    });
+  })();
+
+  /* ---------- FAQ ACCORDION ---------- */
+  (function initFaqAccordion(){
+    qsa('.faq-row').forEach(row => {
+      const trigger = qs('.js-faq-trigger', row);
+      const panel = qs('.faq-panel', row);
+      trigger.addEventListener('click', () => {
+        const isOpen = row.classList.contains('is-open');
+        qsa('.faq-row.is-open').forEach(openRow => {
+          if (openRow !== row){
+            openRow.classList.remove('is-open');
+            qs('.js-faq-trigger', openRow).setAttribute('aria-expanded', 'false');
+            qs('.faq-panel', openRow).style.maxHeight = null;
+          }
+        });
+        if (isOpen){
+          row.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          panel.style.maxHeight = null;
+        } else {
+          row.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+  })();
+
+  /* ---------- GALLERY LIGHTBOX ---------- */
+  const GalleryLightbox = (function(){
+    const tiles = qsa('.js-gallery-tile');
+    const box = qs('#lightbox');
+    const img = qs('#lightboxImg');
+    const caption = qs('#lightboxCap');
+    const closeBtn = qs('#lightboxClose');
+    const prevBtn = qs('#lightboxPrev');
+    const nextBtn = qs('#lightboxNext');
+    let index = 0;
+    let restoreFocusTo = null;
+
+    function render(i){
+      index = (i + tiles.length) % tiles.length;
+      const tile = tiles[index];
+      img.src = tile.getAttribute('data-full-src');
+      img.alt = tile.getAttribute('data-full-cap') || '';
+      caption.textContent = tile.getAttribute('data-full-cap') || '';
+    }
+    function open(i){
+      restoreFocusTo = document.activeElement;
+      render(i);
+      box.classList.add('is-open');
+      box.setAttribute('aria-hidden', 'false');
+      closeBtn.focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function close(){
+      box.classList.remove('is-open');
+      box.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (restoreFocusTo) restoreFocusTo.focus();
+    }
+    tiles.forEach((tile, i) => tile.addEventListener('click', () => open(i)));
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => render(index - 1));
+    nextBtn.addEventListener('click', () => render(index + 1));
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (!box.classList.contains('is-open')) return;
+      if (e.key === 'Escape'){ close(); return; }
+      if (e.key === 'ArrowLeft') render(index - 1);
+      if (e.key === 'ArrowRight') render(index + 1);
+      if (e.key === 'Tab'){
+        const focusables = focusableIn(box);
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+    return { open, close };
+  })();
+
+  /* ---------- PURCHASE FLOW + TOAST ---------- */
+  (function initPurchaseFlow(){
+    const buyBtn = qs('#buyBtn');
+    const label = qs('.btn-copy', buyBtn);
+    const toast = qs('#toast');
+    const toastMessage = qs('#toastMessage');
+    let toastTimer;
+
+    function showToast(message){
+      toastMessage.textContent = message;
+      toast.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 3200);
+    }
+
+    buyBtn.addEventListener('click', () => {
+      if (buyBtn.classList.contains('is-loading')) return;
+      const originalLabel = 'Buy Pulse Ultra — $799';
+      buyBtn.classList.add('is-loading');
+      buyBtn.disabled = true;
+      label.textContent = 'Processing…';
+      setTimeout(() => {
+        buyBtn.classList.remove('is-loading');
+        buyBtn.classList.add('is-success');
+        label.textContent = 'Added to order';
+        showToast('Pulse Ultra added to your order — check your email for confirmation.');
+        setTimeout(() => {
+          buyBtn.classList.remove('is-success');
+          buyBtn.disabled = false;
+          label.textContent = originalLabel;
+        }, 2400);
+      }, 1400);
+    });
+  })();
+
+})();
+</script>
+
+</body>
+</html>
